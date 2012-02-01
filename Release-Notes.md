@@ -30,18 +30,18 @@ using (IDbCommand dbCmd = db.CreateCommand())
        dbCmd.DeleteAll<Author>();
 
 	List<Author> authors = new List<Author>();
-		authors.Add(new Author(){Name="Demis Bellot",Birthday=DateTime.Today.AddYears(-20),
-	Active=true,Earnings=99.9m,Comments="CSharp books",Rate=10, City="London"});
-		authors.Add(new Author(){Name="Angel Colmenares",Birthday=DateTime.Today.AddYears(-25),
-	Active=true,Earnings=50.0m,Comments="CSharp books", Rate=5, City="Bogota"});
-		authors.Add(new Author(){Name="Adam Witco",Birthday=DateTime.Today.AddYears(-20),
-	Active=true,Earnings=80.0m,Comments="Math Books", Rate=9, City="London"});
-		authors.Add(new Author(){Name="Claudia Espinel",Birthday=DateTime.Today.AddYears(-23),
-	Active=true,Earnings=60.0m,Comments="Cooking books", Rate=10, City="Bogota"});
-		authors.Add(new Author(){Name="Libardo Pajaro",Birthday=DateTime.Today.AddYears(-25),
-	Active=true,Earnings=80.0m,Comments="CSharp books", Rate=9, City="Bogota"});
-		authors.Add(new Author(){Name="Jorge Garzon",Birthday=DateTime.Today.AddYears(-28),
-	Active=true,Earnings=70.0m,Comments="CSharp books", Rate=9, City="Bogota"});
+	authors.Add(new Author(){Name="Demis Bellot",Birthday=DateTime.Today.AddYears(-20),
+		Active=true,Earnings=99.9m,Comments="CSharp books",Rate=10, City="London"});
+	authors.Add(new Author(){Name="Angel Colmenares",Birthday=DateTime.Today.AddYears(-25),
+		Active=true,Earnings=50.0m,Comments="CSharp books", Rate=5, City="Bogota"});
+	authors.Add(new Author(){Name="Adam Witco",Birthday=DateTime.Today.AddYears(-20),
+		Active=true,Earnings=80.0m,Comments="Math Books", Rate=9, City="London"});
+	authors.Add(new Author(){Name="Claudia Espinel",Birthday=DateTime.Today.AddYears(-23),
+		Active=true,Earnings=60.0m,Comments="Cooking books", Rate=10, City="Bogota"});
+	authors.Add(new Author(){Name="Libardo Pajaro",Birthday=DateTime.Today.AddYears(-25),
+		Active=true,Earnings=80.0m,Comments="CSharp books", Rate=9, City="Bogota"});
+	authors.Add(new Author(){Name="Jorge Garzon",Birthday=DateTime.Today.AddYears(-28),
+		Active=true,Earnings=70.0m,Comments="CSharp books", Rate=9, City="Bogota"});
 	authors.Add(new Author(){Name="Alejandro Isaza",Birthday=DateTime.Today.AddYears(-20),
 		Active=true,Earnings=70.0m,Comments="Java books", Rate=0, City="Bogota"});
 	authors.Add(new Author(){Name="Wilmer Agamez",Birthday=DateTime.Today.AddYears(-20),
