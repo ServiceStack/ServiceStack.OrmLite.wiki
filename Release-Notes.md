@@ -11,34 +11,36 @@ With this addition OrmLite now supports all major Open Source RDBMS's (inc SQL S
   - [ServiceStack.OrmLite.Sqlite32](https://nuget.org/packages/ServiceStack.OrmLite.Sqlite32)
   - [ServiceStack.OrmLite.Sqlite64](https://nuget.org/packages/ServiceStack.OrmLite.Sqlite64)
 
+### Improved Sql Expression API
+
 We've also improved our SQL Expression support to bring you even nicer LINQ-liked querying to all our providers. To give you a flavour here are some examples with their partial SQL output (done in SQL Server): 
 
     int agesAgo = DateTime.Today.AddYears(-20).Year;
-    dbCmd.Select<Author>(rn => rn.Birthday >= new DateTime(agesAgo, 1, 1) && rn.Birthday <= new DateTime(agesAgo, 12, 31));
+    dbCmd.Select<Author>(q => q.Birthday >= new DateTime(agesAgo, 1, 1) && q.Birthday <= new DateTime(agesAgo, 12, 31));
 
 **WHERE (("Birthday" >= '1992-01-01 00:00:00.000') AND ("Birthday" <= '1992-12-31 00:00:00.000'))**
 ```csharp
-dbCmd.Select<Author>(rn => Sql.In(rn.City, "London", "Madrid", "Berlin"));
+dbCmd.Select<Author>(q => Sql.In(rn.City, "London", "Madrid", "Berlin"));
 ```
 **WHERE "JobCity" In ('London', 'Madrid', 'Berlin')**
 ```csharp
-dbCmd.Select<Author>(rn => rn.Earnings <= 50);
+dbCmd.Select<Author>(q => q.Earnings <= 50);
 ```
 **WHERE ("Earnings" <= 50)**
 ```csharp
-dbCmd.Select<Author>(rn => rn.Name.StartsWith("A"));
+dbCmd.Select<Author>(q => q.Name.StartsWith("A"));
 ```
 **WHERE upper("Name") like 'A%'**
 ```csharp
-dbCmd.Select<Author>(rn => rn.Name.EndsWith("garzon"));
+dbCmd.Select<Author>(q => q.Name.EndsWith("garzon"));
 ```
 **WHERE upper("Name") like '%GARZON'**
 ```csharp
-dbCmd.Select<Author>(rn => rn.Name.Contains("Benedict"));
+dbCmd.Select<Author>(q => q.Name.Contains("Benedict"));
 ```
 **WHERE upper("Name") like '%BENEDICT%'**
 ```csharp
-dbCmd.Select<Author>(rn => rn.Rate == 10 && rn.City == "Mexico");
+dbCmd.Select<Author>(q => q.Rate == 10 && q.City == "Mexico");
 ```
 **WHERE (("Rate" = 10) AND ("JobCity" = 'Mexico'))**
 
