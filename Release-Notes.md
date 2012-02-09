@@ -1,4 +1,50 @@
-# v3.43 of OrmLite Released!
+#v3.48 of OrmLite Released!
+
+Thanks to our new PostgreSQL maintainer @tomaszkubacki we're happy to bring you OrmLite for PostgreSQL on NuGet.
+
+With this addition we now support all major Open Source RDBMS's (inc SQL Server) which can all be installed via NuGet:
+
+  - [ServiceStack.OrmLite.PostgreSQL](https://nuget.org/packages/ServiceStack.OrmLite.PostgreSQL)
+  - [ServiceStack.OrmLite.SqlServer](https://nuget.org/packages/ServiceStack.OrmLite.SqlServer)
+  - [ServiceStack.OrmLite.MySql](https://nuget.org/packages/ServiceStack.OrmLite.MySql)
+  - [ServiceStack.OrmLite.Firebird](https://nuget.org/packages/ServiceStack.OrmLite.Firebird)
+  - [ServiceStack.OrmLite.Sqlite32](https://nuget.org/packages/ServiceStack.OrmLite.Sqlite32)
+  - [ServiceStack.OrmLite.Sqlite64](https://nuget.org/packages/ServiceStack.OrmLite.Sqlite64)
+
+We've also improved our SQL Expression support to bring you even nicer LINQ-liked querying to all our providers. To give you a flavour here are some examples with their partial SQL output (done in SQL Server): 
+
+    int agesAgo = DateTime.Today.AddYears(-20).Year;
+    dbCmd.Select<Author>(rn => rn.Birthday >= new DateTime(agesAgo, 1, 1) && rn.Birthday <= new DateTime(agesAgo, 12, 31));
+
+**WHERE (("Birthday" >= '1992-01-01 00:00:00.000') AND ("Birthday" <= '1992-12-31 00:00:00.000'))**
+```csharp
+dbCmd.Select<Author>(rn => Sql.In(rn.City, "London", "Madrid", "Berlin"));
+```
+**WHERE "JobCity" In ('London', 'Madrid', 'Berlin')**
+```csharp
+dbCmd.Select<Author>(rn => rn.Name.StartsWith("A"));
+```
+**WHERE upper("Name") like 'A%'**
+```csharp
+dbCmd.Select<Author>(rn => rn.Name.EndsWith("garzon"));
+```
+**WHERE upper("Name") like '%GARZON'**
+```csharp
+dbCmd.Select<Author>(rn => rn.Name.Contains("Benedict"));
+```
+**WHERE upper("Name") like '%BENEDICT%'**
+```csharp
+dbCmd.Select<Author>(rn => rn.Earnings <= 50);
+```
+**WHERE ("Earnings" <= 50)**
+```csharp
+dbCmd.Select<Author>(rn => rn.Rate == 10 && rn.City == "Mexico");
+```
+**WHERE (("Rate" = 10) AND ("JobCity" = 'Mexico'))**
+
+
+
+## v3.43 of OrmLite Released!
 
 OrmLite has recently received a number of generous contributions from the Open Source community that warrants their own separate release notes - which were normally combined in [ServiceStack's Release notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes).
 
