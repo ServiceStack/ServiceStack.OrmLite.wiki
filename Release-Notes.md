@@ -1,6 +1,6 @@
 #v3.48 of OrmLite Released!
 
-Thanks to our new PostgreSQL maintainer [@tomaszkubacki](http://twitter.com/tomaszkubacki) we're happy to bring you OrmLite for PostgreSQL on NuGet.
+Thanks to our new PostgreSQL maintainer [@tomaszkubacki](http://twitter.com/tomaszkubacki) we're happy to bring you OrmLite for PostgreSQL, now available on NuGet.
 
 With this addition OrmLite now supports all major Open Source RDBMS's (inc SQL Server) which can all be installed via NuGet:
 
