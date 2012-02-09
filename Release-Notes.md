@@ -22,6 +22,10 @@ dbCmd.Select<Author>(rn => Sql.In(rn.City, "London", "Madrid", "Berlin"));
 ```
 **WHERE "JobCity" In ('London', 'Madrid', 'Berlin')**
 ```csharp
+dbCmd.Select<Author>(rn => rn.Earnings <= 50);
+```
+**WHERE ("Earnings" <= 50)**
+```csharp
 dbCmd.Select<Author>(rn => rn.Name.StartsWith("A"));
 ```
 **WHERE upper("Name") like 'A%'**
@@ -34,15 +38,12 @@ dbCmd.Select<Author>(rn => rn.Name.Contains("Benedict"));
 ```
 **WHERE upper("Name") like '%BENEDICT%'**
 ```csharp
-dbCmd.Select<Author>(rn => rn.Earnings <= 50);
-```
-**WHERE ("Earnings" <= 50)**
-```csharp
 dbCmd.Select<Author>(rn => rn.Rate == 10 && rn.City == "Mexico");
 ```
 **WHERE (("Rate" = 10) AND ("JobCity" = 'Mexico'))**
 
-
+.
+***
 
 ## v3.43 of OrmLite Released!
 
