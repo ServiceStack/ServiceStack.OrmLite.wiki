@@ -2,7 +2,7 @@
 
 Thanks to our new PostgreSQL maintainer @tomaszkubacki we're happy to bring you OrmLite for PostgreSQL on NuGet.
 
-With this addition we now support all major Open Source RDBMS's (inc SQL Server) which can all be installed via NuGet:
+With this addition OrmLite now supports all major Open Source RDBMS's (inc SQL Server) which can all be installed via NuGet:
 
   - [ServiceStack.OrmLite.PostgreSQL](https://nuget.org/packages/ServiceStack.OrmLite.PostgreSQL)
   - [ServiceStack.OrmLite.SqlServer](https://nuget.org/packages/ServiceStack.OrmLite.SqlServer)
@@ -42,6 +42,10 @@ dbCmd.Select<Author>(rn => rn.Rate == 10 && rn.City == "Mexico");
 ```
 **WHERE (("Rate" = 10) AND ("JobCity" = 'Mexico'))**
 
+Right now the Expression support can satisfy many simple queries with a strong-typed API. For anything more complex e.g. queries with table joins you can still easily fall back to raw SQL. 
+
+With the SqlExpression framework now in place for all RDBMS's drivers - we intend on broadening its support even further in future. We also welcome any pull-requests and contributions if you would like to see your favourite feature implemented sooner.
+ 
 .
 ***
 
