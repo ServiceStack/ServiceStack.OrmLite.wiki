@@ -1,5 +1,4 @@
-
-#v3.85 of OrmLite Released!
+##v3.85 of OrmLite Released!
 
 The biggest addition to this release are the typed and un-typed expression-based APIs for Updating, Inserting and Deleting 
 POCOs:
