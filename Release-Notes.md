@@ -21,27 +21,27 @@ In its most simple form, updating any model without any filters will update ever
 is used to filter the update to this specific record:
 
 ```csharp
-dbCmd.Update(new Person { Id = 1, FirstName = "Jimi", LastName = "Hendrix", Age = 27});
+db.Update(new Person { Id = 1, FirstName = "Jimi", LastName = "Hendrix", Age = 27});
 ```
 **UPDATE "Person" SET "FirstName" = 'Jimi',"LastName" = 'Hendrix',"Age" = 27 WHERE "Id" = 1**
 
 If you supply your own where expression, it updates every field (inc. Id) but uses your filter instead:
 
 ```csharp
-dbCmd.Update(new Person { Id = 1, FirstName = "JJ" }, p => p.LastName == "Hendrix");
+db.Update(new Person { Id = 1, FirstName = "JJ" }, p => p.LastName == "Hendrix");
 ```
 **UPDATE "Person" SET "Id" = 1,"FirstName" = 'JJ',"LastName" = NULL,"Age" = NULL WHERE ("LastName" = 'Hendrix')**
 
 One way to limit the fields which gets updated is to use an **Anonymous Type**:
 
 ```csharp
-dbCmd.Update<Person>(new { FirstName = "JJ" }, p => p.LastName == "Hendrix");
+db.Update<Person>(new { FirstName = "JJ" }, p => p.LastName == "Hendrix");
 ```
 
 Or by using `UpdateNonDefaults` which only updates the non-default values in your model using the filter specified:
 
 ```csharp
-dbCmd.UpdateNonDefaults(new Person { FirstName = "JJ" }, p => p.LastName == "Hendrix");
+db.UpdateNonDefaults(new Person { FirstName = "JJ" }, p => p.LastName == "Hendrix");
 ```
 
 **UPDATE "Person" SET "FirstName" = 'JJ' WHERE ("LastName" = 'Hendrix')**
@@ -53,13 +53,13 @@ this purpose, named **UpdateOnly**.
 
 The first expression in an `UpdateOnly` statement is used to specify which fields should be updated:
 ```csharp
-dbCmd.UpdateOnly(new Person { FirstName = "JJ" }, p => p.FirstName);
+db.UpdateOnly(new Person { FirstName = "JJ" }, p => p.FirstName);
 ```
 **UPDATE "Person" SET "FirstName" = 'JJ'**
 
 When present, the second expression is used as the where filter:
 ```csharp
-dbCmd.UpdateOnly(new Person { FirstName = "JJ" }, p => p.FirstName, p => p.LastName == "Hendrix");
+db.UpdateOnly(new Person { FirstName = "JJ" }, p => p.FirstName, p => p.LastName == "Hendrix");
 ```
 **UPDATE "Person" SET "FirstName" = 'JJ' WHERE ("LastName" = 'Hendrix')**
 
@@ -67,12 +67,12 @@ Instead of using the expression filters above you can choose to use an Expressio
 flexibility when you want to programatically construct the update statement:
 
 ```csharp
-dbCmd.UpdateOnly(new Person { FirstName = "JJ", LastName = "Hendo" }, ev => ev.Update(p => p.FirstName));
+db.UpdateOnly(new Person { FirstName = "JJ", LastName = "Hendo" }, ev => ev.Update(p => p.FirstName));
 ```
 **UPDATE "Person" SET "FirstName" = 'JJ'**
 
 ```csharp
-dbCmd.UpdateOnly(new Person { FirstName = "JJ" }, ev => ev.Update(p => p.FirstName).Where(x => x.FirstName == "Jimi"));
+db.UpdateOnly(new Person { FirstName = "JJ" }, ev => ev.Update(p => p.FirstName).Where(x => x.FirstName == "Jimi"));
 ```
 **UPDATE "Person" SET "FirstName" = 'JJ' WHERE ("LastName" = 'Hendrix')**
 
@@ -80,12 +80,12 @@ For the ultimate flexibility we also provide un-typed, string-based expressions.
 escape parameters (inspired by [massive](https://github.com/robconery/massive)):
 
 ```csharp
-dbCmd.Update<Person>(set: "FirstName = {0}".Params("JJ"), where: "LastName = {0}".Params("Hendrix"));
+db.Update<Person>(set: "FirstName = {0}".Params("JJ"), where: "LastName = {0}".Params("Hendrix"));
 ```
 Even the Table name can be a string so you perform the same update without requiring the Person model at all:
 
 ```csharp
-dbCmd.Update(table: "Person", set: "FirstName = {0}".Params("JJ"), where: "LastName = {0}".Params("Hendrix"));
+db.Update(table: "Person", set: "FirstName = {0}".Params("JJ"), where: "LastName = {0}".Params("Hendrix"));
 ```
 **UPDATE "Person" SET FirstName = 'JJ' WHERE LastName = 'Hendrix'**
 
@@ -94,14 +94,14 @@ dbCmd.Update(table: "Person", set: "FirstName = {0}".Params("JJ"), where: "LastN
 Insert's are pretty straight forward since in most cases you want to insert every field:
 
 ```csharp
-dbCmd.Insert(new Person { Id = 1, FirstName = "Jimi", LastName = "Hendrix", Age = 27 });
+db.Insert(new Person { Id = 1, FirstName = "Jimi", LastName = "Hendrix", Age = 27 });
 ```
 **INSERT INTO "Person" ("Id","FirstName","LastName","Age") VALUES (1,'Jimi','Hendrix',27)**
 
 But do provide an API that takes an Expression Visitor for the rare cases you don't want to insert every field
 
 ```csharp
-dbCmd.InsertOnly(new Person { FirstName = "Amy" }, ev => ev.Insert(p => new { p.FirstName }));
+db.InsertOnly(new Person { FirstName = "Amy" }, ev => ev.Insert(p => new { p.FirstName }));
 ```
 **INSERT INTO "Person" ("FirstName") VALUES ('Amy')**
 
@@ -109,24 +109,24 @@ dbCmd.InsertOnly(new Person { FirstName = "Amy" }, ev => ev.Insert(p => new { p.
 
 Like updates for DELETE's we also provide APIs that take a where Expression:
 ```csharp
-dbCmd.Delete<Person>(p => p.Age == 27);
+db.Delete<Person>(p => p.Age == 27);
 ```
 
 Or an Expression Visitor:
 ```csharp
-dbCmd.Delete<Person>(ev => ev.Where(p => p.Age == 27));
+db.Delete<Person>(ev => ev.Where(p => p.Age == 27));
 ```
 
 **DELETE FROM "Person" WHERE ("Age" = 27)**
 
 As well as un-typed, string-based expressions:
 ```csharp
-dbCmd.Delete<Person>(where: "Age = {0}".Params(27));
+db.Delete<Person>(where: "Age = {0}".Params(27));
 ```
 
 Which also can take a table name so works without requiring a typed **Person** model
 ```csharp
-dbCmd.Delete(table: "Person", where: "Age = {0}".Params(27));
+db.Delete(table: "Person", where: "Age = {0}".Params(27));
 ```
 
 **DELETE FROM "Person" WHERE Age = 27**
@@ -150,31 +150,31 @@ With this addition OrmLite now supports all major Open Source RDBMS's (inc SQL S
 We've also improved our SQL Expression support to bring you even nicer LINQ-liked querying to all our providers. To give you a flavour here are some examples with their partial SQL output (done in SQL Server): 
 
     int agesAgo = DateTime.Today.AddYears(-20).Year;
-    dbCmd.Select<Author>(q => q.Birthday >= new DateTime(agesAgo, 1, 1) && q.Birthday <= new DateTime(agesAgo, 12, 31));
+    db.Select<Author>(q => q.Birthday >= new DateTime(agesAgo, 1, 1) && q.Birthday <= new DateTime(agesAgo, 12, 31));
 
 **WHERE (("Birthday" >= '1992-01-01 00:00:00.000') AND ("Birthday" <= '1992-12-31 00:00:00.000'))**
 ```csharp
-dbCmd.Select<Author>(q => Sql.In(rn.City, "London", "Madrid", "Berlin"));
+db.Select<Author>(q => Sql.In(rn.City, "London", "Madrid", "Berlin"));
 ```
 **WHERE "JobCity" In ('London', 'Madrid', 'Berlin')**
 ```csharp
-dbCmd.Select<Author>(q => q.Earnings <= 50);
+db.Select<Author>(q => q.Earnings <= 50);
 ```
 **WHERE ("Earnings" <= 50)**
 ```csharp
-dbCmd.Select<Author>(q => q.Name.StartsWith("A"));
+db.Select<Author>(q => q.Name.StartsWith("A"));
 ```
 **WHERE upper("Name") like 'A%'**
 ```csharp
-dbCmd.Select<Author>(q => q.Name.EndsWith("garzon"));
+db.Select<Author>(q => q.Name.EndsWith("garzon"));
 ```
 **WHERE upper("Name") like '%GARZON'**
 ```csharp
-dbCmd.Select<Author>(q => q.Name.Contains("Benedict"));
+db.Select<Author>(q => q.Name.Contains("Benedict"));
 ```
 **WHERE upper("Name") like '%BENEDICT%'**
 ```csharp
-dbCmd.Select<Author>(q => q.Rate == 10 && q.City == "Mexico");
+db.Select<Author>(q => q.Rate == 10 && q.City == "Mexico");
 ```
 **WHERE (("Rate" = 10) AND ("JobCity" = 'Mexico'))**
 
@@ -210,11 +210,10 @@ SqlExpressionVisitor<Author> ev = OrmLiteConfig.DialectProvider.ExpressionVisito
 
 var connStr = "User=SYSDBA;Password=masterkey;Database=employee.fdb;DataSource=localhost;Dialect=3;charset=ISO8859_1;";
 using (IDbConnection db = connStr.OpenDbConnection())
-using (IDbCommand dbCmd = db.CreateCommand())
 {
-       dbCmd.DropTable<Author>();
-       dbCmd.CreateTable<Author>();
-       dbCmd.DeleteAll<Author>();
+       db.DropTable<Author>();
+       db.CreateTable<Author>();
+       db.DeleteAll<Author>();
 
 	var authors = new List<Author> {
 	new Author {Name="Demis Bellot",Birthday=DateTime.Today.AddYears(-20),
@@ -247,85 +246,85 @@ using (IDbCommand dbCmd = db.CreateCommand())
 		Active=true,Earnings=85.0m,Comments="CSharp books", Rate=10, City="Mexico"},
 	};
 
-	dbCmd.InsertAll(authors);
+	db.InsertAll(authors);
 
 	// lets start !
 	// select authors born 20 year ago
 	int year = DateTime.Today.AddYears(-20).Year;
 
 	ev.Where(rn=> rn.Birthday>=new DateTime(year, 1,1) && rn.Birthday<=new DateTime(year, 12,31));
-	List<Author> result=dbCmd.Select(ev);
+	List<Author> result=db.Select(ev);
 	
 	// without SqlExpressionVisitor you must write:
-	// dbCmd.Select<Author>("Birthday>={0} and Birthday<={1}",
+	// db.Select<Author>("Birthday>={0} and Birthday<={1}",
 	// new DateTime(year, 1,1),
 	// new DateTime(year, 12,31));
 	// but you have to know that  fieldname is "Birhtday" or "BirthDay" ?
 	// and fieldname must be quoted ?
 	// select authors from London, Berlin and Madrid : 6
 	ev.Where(rn=> Sql.In( rn.City, new object[]{"London", "Madrid",	"Berlin"}));
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	// select authors from Bogota and Cartagena : 7
 	List<object> cities = new List<object>(new object[]{"Bogota","Cartagena"}); //works only object..
 	ev.Where(rn=> Sql.In( rn.City, cities));
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	// select authors which name starts with A :3
 	ev.Where(rn=>  rn.Name.StartsWith("A"));
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	// select authors which name ends with Garzon o GARZON o garzon
 	( no case sensitive )
 	ev.Where(rn=>  rn.Name.ToUpper().EndsWith("GARZON"));
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	// select authors which name ends with garzon ( case sensitive )
 	ev.Where(rn=>  rn.Name.EndsWith("garzon"));
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	// select authors which name contains Benedict
 	ev.Where(rn=>  rn.Name.Contains("Benedict"));
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	// select authors with Earnings <= 50
 	ev.Where(rn=>  rn.Earnings<=50 );
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	// select authors with Rate = 10 and city=Mexico
 	ev.Where(rn=>  rn.Rate==10 && rn.City=="Mexico");
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	//  enough selecting, lets upate;
 	// set Active=false where rate =0  (2 records)
 	ev.Where(rn=>  rn.Rate==0 ).Update(rn=> rn.Active);
-	var rows = dbCmd.Update( new Author(){ Active=false }, ev);
+	var rows = db.Update( new Author(){ Active=false }, ev);
 	Console.WriteLine(rows);
 
 	// insert values  only in Id, Name, Birthday, Rate and Active fields
 	ev.Insert(rn =>new { rn.Id, rn.Name, rn.Birthday, rn.Active, rn.Rate} );
-	dbCmd.Insert(new Author(){Active=false,Rate=0,Name="Victor Grozny", Birthday=DateTime.Today.AddYears(-18) }, ev);
-	dbCmd.Insert(new Author(){Active=false,Rate=0,Name="Ivan Chorny", Birthday=DateTime.Today.AddYears(-19) }, ev);
+	db.Insert(new Author(){Active=false,Rate=0,Name="Victor Grozny", Birthday=DateTime.Today.AddYears(-18) }, ev);
+	db.Insert(new Author(){Active=false,Rate=0,Name="Ivan Chorny", Birthday=DateTime.Today.AddYears(-19) }, ev);
 	ev.Where(rn=> !rn.Active);
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	// delete where City is null :  2 records
 	ev.Where( rn => rn.City==null );
-	rows = dbCmd.Delete( ev);
+	rows = db.Delete( ev);
 
 	//   lets select  all records ordered by Rate Descending and Name Ascending
 	ev.Where().OrderBy(rn=> new{ at=Sql.Desc(rn.Rate), rn.Name }); //clear where condition
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 	var author = result.FirstOrDefault();
 	Console.WriteLine("Expected:{0}; Selected:{1}, OK? {2}", "Claudia Espinel", author.Name, "Claudia Espinel"==author.Name);
 
 	// select  only first 5 rows ....
 	ev.Limit(5); // note: order is the same as in the last sentence
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 
 	// and finally lets select only Name and City (name will be	"UPPERCASED" )
 	ev.Select(rn=> new { at= Sql.As( rn.Name.ToUpper(), "Name" ), rn.City} );
-	result=dbCmd.Select(ev);
+	result=db.Select(ev);
 	author = result.FirstOrDefault();
 	Console.WriteLine("Expected:{0} ; Selected:{1}, OK? {2}", "Claudia
 	Espinel".ToUpper(), author.Name, "Claudia
