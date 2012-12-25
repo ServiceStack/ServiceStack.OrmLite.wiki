@@ -154,7 +154,7 @@ We've also improved our SQL Expression support to bring you even nicer LINQ-like
 
 **WHERE (("Birthday" >= '1992-01-01 00:00:00.000') AND ("Birthday" <= '1992-12-31 00:00:00.000'))**
 ```csharp
-db.Select<Author>(q => Sql.In(rn.City, "London", "Madrid", "Berlin"));
+db.Select<Author>(q => Sql.In(q.City, "London", "Madrid", "Berlin"));
 ```
 **WHERE "JobCity" In ('London', 'Madrid', 'Berlin')**
 ```csharp
