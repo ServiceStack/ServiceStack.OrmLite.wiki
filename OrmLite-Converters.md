@@ -137,7 +137,7 @@ But if using a **TIME** column was preferred it can now be enabled by registerin
 instead:
 
 ```csharp
-SqlServerDialect.Provider.RegisterConverter<TimeSpan>(new SqlServerTimeConverter { 
+SqlServerDialect.Provider.RegisterConverter<TimeSpan>(new SqlServerTimeConverter{ 
    Precision = 7 
 });
 ```
@@ -177,9 +177,9 @@ The `GetStringConverter()` API is just an extension method wrapping the generic 
 a concrete type:
 
 ```csharp
-public static StringConverter GetStringConverter(this IOrmLiteDialectProvider dialect)
+public static StringConverter GetStringConverter(this IOrmLiteDialectProvider d)
 {
-    return (StringConverter)dialect.GetConverter(typeof(string));
+    return (StringConverter)d.GetConverter(typeof(string));
 }
 ```
 
@@ -193,15 +193,15 @@ we've added as a result is the new `DateStyle` customization on `DateTimeConvert
 Date's are persisted and populated, e.g: 
 
 ```csharp
-DateTimeConverter converter = OrmLiteConfig.DialectProvider.GetDateTimeConverter();
-converter.DateStyle = DateTimeKind.Local;
+DateTimeConverter dates = OrmLiteConfig.DialectProvider.GetDateTimeConverter();
+dates.DateStyle = DateTimeKind.Local;
 ```
 
 Will save `DateTime` in the database and populate them back on data models as LocalTime. 
 This is also available for Utc:
 
 ```csharp
-converter.DateStyle = DateTimeKind.Utc;
+dates.DateStyle = DateTimeKind.Utc;
 ```
 
 Default is `Unspecified` which doesn't do any conversions and just uses the DateTime returned by the ADO.NET provider.
