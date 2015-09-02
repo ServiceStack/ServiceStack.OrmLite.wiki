@@ -1,0 +1,74 @@
+OrmLite can be extended to support new Types using SQL Server Special Type Converters which currently adds support for the SQL Server-specific 
+[SqlGeography](https://github.com/ServiceStack/ServiceStack.OrmLite/blob/master/src/ServiceStack.OrmLite.SqlServer.Converters/SqlServerGeographyTypeConverter.cs), 
+[SqlGeometry](https://github.com/ServiceStack/ServiceStack.OrmLite/blob/master/src/ServiceStack.OrmLite.SqlServer.Converters/SqlServerGeometryTypeConverter.cs) 
+and 
+[SqlHierarchyId](https://github.com/ServiceStack/ServiceStack.OrmLite/blob/master/src/ServiceStack.OrmLite.SqlServer.Converters/SqlServerHierarchyIdTypeConverter.cs) 
+Types.
+
+Since these Types require an external dependency to the **Microsoft.SqlServer.Types** NuGet package they're
+contained in a separate NuGet package that can be installed with:
+
+    PM> Install-Package ServiceStack.OrmLite.SqlServer.Converters
+
+Alternative Strong-named version:
+
+    PM> Install-Package ServiceStack.OrmLite.SqlServer.Converters.Signed
+
+Once installed, all available SQL Server Types can be registered on your SQL Server Provider with:
+
+```csharp
+SqlServerConverters.Configure(SqlServer2012Dialect.Provider);
+```
+
+#### Example Usage
+
+After the Converters are registered they can treated like a normal .NET Type, e.g:
+
+**SqlHierarchyId** Example:
+
+```csharp
+public class Node {
+    [AutoIncrement]
+    public long Id { get; set; }
+    public SqlHierarchyId TreeId { get; set; }
+}
+
+db.DropAndCreateTable<Node>();
+
+var treeId = SqlHierarchyId.Parse("/1/1/3/"); // 0x5ADE is hex
+db.Insert(new Node { TreeId = treeId });
+
+var parent = db.Scalar<SqlHierarchyId>(db.From<Node>().Select("TreeId.GetAncestor(1)"));
+parent.ToString().Print(); //= /1/1/
+```
+
+**SqlGeography** and **SqlGeometry** Example:
+
+```csharp
+public class GeoTest {
+    public long Id { get; set; }
+    public SqlGeography Location { get; set; }
+    public SqlGeometry Shape { get; set; }
+}
+
+db.DropAndCreateTable<GeoTest>();
+
+var geo = SqlGeography.Point(40.6898329,-74.0452177, 4326); // Statue of Liberty
+
+// A simple line from (0,0) to (4,4)  Length = SQRT(2 * 4^2)
+var wkt = new System.Data.SqlTypes.SqlChars("LINESTRING(0 0, 4 4)".ToCharArray());
+var shape = SqlGeometry.STLineFromText(wkt, 0);
+
+db.Insert(new GeoTestTable { Id = 1, Location = geo, Shape = shape });
+var dbShape = db.SingleById<GeoTest>(1).Shape;
+
+new { dbShape.STEndPoint().STX, dbShape.STEndPoint().STY }.PrintDump();
+```
+
+Output:
+
+    {
+        STX: 4,
+        STY: 4
+    }
+    
