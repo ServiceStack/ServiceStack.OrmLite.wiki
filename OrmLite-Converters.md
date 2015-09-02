@@ -137,9 +137,10 @@ But if using a **TIME** column was preferred it can now be enabled by registerin
 instead:
 
 ```csharp
-SqlServerDialect.Provider.RegisterConverter<TimeSpan>(new SqlServerTimeConverter{ 
-   Precision = 7 
-});
+SqlServerDialect.Provider.RegisterConverter<TimeSpan>(
+    new SqlServerTimeConverter { 
+       Precision = 7 
+    });
 ```
 
 ### Customizable Field Definitions
