@@ -38,7 +38,8 @@ db.DropAndCreateTable<Node>();
 var treeId = SqlHierarchyId.Parse("/1/1/3/"); // 0x5ADE is hex
 db.Insert(new Node { TreeId = treeId });
 
-var parent = db.Scalar<SqlHierarchyId>(db.From<Node>().Select("TreeId.GetAncestor(1)"));
+var parent = db.Scalar<SqlHierarchyId>(
+    db.From<Node>().Select("TreeId.GetAncestor(1)"));
 parent.ToString().Print(); //= /1/1/
 ```
 
@@ -56,7 +57,7 @@ db.DropAndCreateTable<GeoTest>();
 var geo = SqlGeography.Point(40.6898329,-74.0452177, 4326); // Statue of Liberty
 
 // A simple line from (0,0) to (4,4)  Length = SQRT(2 * 4^2)
-var wkt = new System.Data.SqlTypes.SqlChars("LINESTRING(0 0, 4 4)".ToCharArray());
+var wkt = new System.Data.SqlTypes.SqlChars("LINESTRING(0 0,4 4)".ToCharArray());
 var shape = SqlGeometry.STLineFromText(wkt, 0);
 
 db.Insert(new GeoTestTable { Id = 1, Location = geo, Shape = shape });
