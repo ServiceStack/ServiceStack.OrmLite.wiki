@@ -127,9 +127,7 @@ public class MyCustomGuidConverter : SqlServerGuidConverter
 
 ### SQL Server TIME Converter
 
-Another popular Use Case now enabled with Converters is being able to override built-in functionality based
-on preference. E.g. By default TimeSpans are stored in the database as Ticks in a `BIGINT` column since it's  
-the most reliable way to retain the same TimeSpan value uniformly across all RDBMS's. 
+Another popular Use Case now enabled with Converters is being able to override built-in functionality based on preference. E.g. by default TimeSpans are stored in the database as Ticks in a `BIGINT` column since it's the most reliable way to retain the same TimeSpan value uniformly across all RDBMS's. 
 
 E.g SQL Server's **TIME** data type can't store Times greater than 24 hours or with less precision than **3ms**. 
 But if using a **TIME** column was preferred it can now be enabled by registering to use the new
