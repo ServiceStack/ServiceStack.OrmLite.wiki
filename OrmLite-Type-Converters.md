@@ -209,6 +209,31 @@ Default is `Unspecified` which doesn't do any conversions and just uses the Date
 Examples of the behavior of the different DateStyle's is available in
 [DateTimeTests](https://github.com/ServiceStack/ServiceStack.OrmLite/blob/master/tests/ServiceStack.OrmLite.Tests/DateTimeTests.cs).
 
+## Noda Time
+
+SQL Server Converter for [NodaTime](http://nodatime.org/) `Instant` Type:
+
+```csharp
+public class SqlServerInstantConverter : OrmLiteConverter
+{
+    public override string ColumnDefinition 
+    { 
+        get { return "DATETIMEOFFSET"; } 
+    }
+
+    public override DbType DbType 
+    { 
+        get { return DbType.DateTimeOffset; } 
+    }
+
+    public override object ToDbValue(Type fieldType, object value)
+    {
+        var instantValue = (Instant)value;
+        return instantValue.ToDateTimeOffset();
+    }
+}
+```
+
 ## [[SQL Server Types]]
 
 See the [[SQL Server Types]] wiki for how to enable support for SQL Server-specific `SqlGeography`, `SqlGeometry` and `SqlHierarchyId` Types.
