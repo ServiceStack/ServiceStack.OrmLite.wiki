@@ -99,7 +99,7 @@ returned from the ADO.NET Data Reader:
 ```csharp
 public class MyCustomGuidConverter : SqlServerGuidConverter
 {
-    public overridde object FromDbValue(Type fieldType, object value)
+    public override object FromDbValue(Type fieldType, object value)
     {
         return base.FromDbValue(fieldType, value); //add breakpoint
     }
