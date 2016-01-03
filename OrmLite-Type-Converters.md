@@ -115,7 +115,7 @@ the returned strings back into Guid's with:
 ```csharp
 public class MyCustomGuidConverter : SqlServerGuidConverter
 {
-    public overridde object FromDbValue(Type fieldType, object value)
+    public override object FromDbValue(Type fieldType, object value)
     {
         var strValue = value as string; 
         return strValue != null
