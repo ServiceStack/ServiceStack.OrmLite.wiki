@@ -26,7 +26,7 @@ In addition to using `SqlServer2012Dialect.Provider` you'll also need to specify
 
 ```csharp
 var dbFactory = new OrmLiteConnectionFactory(
-    "Server=localhost;Database=test;User Id=test;Password=test;Type System Version=SQL Server 2012;",
+    "Server=host;Database=test;User Id=test;Password=test;Type System Version=SQL Server 2012;",
     SqlServer2012Dialect.Provider);
 
 var db = dbFactory.OpenDbConnection();
