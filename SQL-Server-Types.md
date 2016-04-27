@@ -20,6 +20,18 @@ Once installed, all available SQL Server Types can be registered on your SQL Ser
 SqlServerConverters.Configure(SqlServer2012Dialect.Provider);
 ```
 
+### SqlServer 2012 Connection String
+
+In addition to using `SqlServer2012Dialect.Provider` you'll also need to specify you're using MSSQL 2012 on the connection string by adding the `;Type System Version=SQL Server 2012;` suffix, e.g:
+
+```csharp
+var dbFactory = new OrmLiteConnectionFactory(
+    "Server=localhost;Database=test;User Id=test;Password=test;Type System Version=SQL Server 2012;",
+    SqlServer2012Dialect.Provider);
+
+var db = dbFactory.OpenDbConnection();
+```
+
 #### Example Usage
 
 After the Converters are registered they can treated like a normal .NET Type, e.g:
