@@ -85,3 +85,28 @@ Output:
         STY: 4
     }
     
+### Memory Optimized Tables
+
+OrmLite allows access to many other advanced SQL Server features including 
+[Memory-Optimized Tables](https://msdn.microsoft.com/en-us/library/dn133165.aspx) where you can tell 
+SQL Server to maintain specific tables in Memory using the `[SqlServerMemoryOptimized]` attribute, e.g:
+
+```csharp
+[SqlServerMemoryOptimized(SqlServerDurability.SchemaOnly)]
+public class SqlServerMemoryOptimizedCacheEntry : ICacheEntry
+{
+    [PrimaryKey]
+    [StringLength(StringLengthAttribute.MaxText)]
+    [SqlServerBucketCount(10000000)]
+    public string Id { get; set; }
+    [StringLength(StringLengthAttribute.MaxText)]
+    public string Data { get; set; }
+    public DateTime CreatedDate { get; set; }
+    public DateTime? ExpiryDate { get; set; }
+    public DateTime ModifiedDate { get; set; }
+}
+```
+
+The `[SqlServerBucketCount]` attribute can be used to 
+[configure the bucket count for a hash index](https://msdn.microsoft.com/en-us/library/mt706517.aspx#configuring_bucket_count)
+whilst the new `[SqlServerCollate]` attribute can be used to specify an SQL Server collation.
