@@ -10,10 +10,6 @@ contained in a separate NuGet package that can be installed with:
 
     PM> Install-Package ServiceStack.OrmLite.SqlServer.Converters
 
-Alternative Strong-named version:
-
-    PM> Install-Package ServiceStack.OrmLite.SqlServer.Converters.Signed
-
 Once installed, all available SQL Server Types can be registered on your SQL Server Provider with:
 
 ```csharp
