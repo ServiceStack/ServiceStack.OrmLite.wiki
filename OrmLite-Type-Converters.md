@@ -209,27 +209,53 @@ Examples of the behavior of the different DateStyle's is available in
 
 ## Noda Time
 
-SQL Server Converter for [NodaTime](http://nodatime.org/) `Instant` Type:
+SQL Server Converter for [NodaTime](http://nodatime.org/) `Instant` Type in `DATETIMEOFFSET` with TimeZone:
 
 ```csharp
 public class SqlServerInstantConverter : OrmLiteConverter
 {
-    public override string ColumnDefinition 
-    { 
-        get { return "DATETIMEOFFSET"; } 
-    }
+    public override string ColumnDefinition => "DATETIMEOFFSET";
 
-    public override DbType DbType 
-    { 
-        get { return DbType.DateTimeOffset; } 
-    }
+    public override DbType DbType => DbType.DateTimeOffset;
 
     public override object ToDbValue(Type fieldType, object value)
     {
         var instantValue = (Instant)value;
         return instantValue.ToDateTimeOffset();
     }
+
+    public override object FromDbValue(Type fieldType, object value)
+    {
+        return Instant.FromDateTimeOffset((DateTimeOffset)value);
+    }
 }
+
+SqlServerDialect.Provider.RegisterConverter<Instant>(new SqlServerInstantConverter());
+```
+
+In `DATETIME2` in UTC:
+
+```csharp
+public class SqlServerInstantDateTimeConverter : OrmLiteConverter
+{
+    public override string ColumnDefinition => "DATETIME2";
+
+    public override DbType DbType => DbType.DateTime;
+
+    public override object ToDbValue(Type fieldType, object value)
+    {
+        var instantValue = (Instant) value;
+        return instantValue.ToDateTimeUtc();
+    }
+
+    public override object FromDbValue(Type fieldType, object value)
+    {
+        var datetimeValue = DateTime.SpecifyKind((DateTime)value, DateTimeKind.Utc);
+        return Instant.FromDateTimeUtc(datetimeValue);
+    }
+}
+
+SqlServerDialect.Provider.RegisterConverter<Instant>(new SqlServerInstantDateTimeConverter());
 ```
 
 ## [[SQL Server Types]]
