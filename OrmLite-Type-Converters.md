@@ -250,8 +250,8 @@ public class SqlServerInstantDateTimeConverter : OrmLiteConverter
 
     public override object FromDbValue(Type fieldType, object value)
     {
-        var datetimeValue = DateTime.SpecifyKind((DateTime)value, DateTimeKind.Utc);
-        return Instant.FromDateTimeUtc(datetimeValue);
+        var dateTime = DateTime.SpecifyKind((DateTime)value, DateTimeKind.Utc);
+        return Instant.FromDateTimeUtc(dateTime);
     }
 }
 
